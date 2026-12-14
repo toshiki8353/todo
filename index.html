@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1><time id="today-date"></time></h1>
+      <p id="summary"></p>
+    </header>
+
+    <p id="notice" role="alert" hidden></p>
+
+    <form id="add-form">
+      <div class="add-line">
+        <input id="new-title" type="text" aria-label="やること" placeholder="やることを入力" maxlength="200" autocomplete="off" required>
+        <button type="submit" class="primary">追加</button>
+      </div>
+      <fieldset class="due-choices">
+        <legend>期限</legend>
+        <label><input type="radio" name="due" value="none" checked><span>なし</span></label>
+        <label><input type="radio" name="due" value="today"><span>今日</span></label>
+        <label><input type="radio" name="due" value="tomorrow"><span>明日</span></label>
+        <label><input type="radio" name="due" value="date"><span>日付を選ぶ</span></label>
+        <input id="new-date" type="date" aria-label="期限の日付" min="2000-01-01" max="2099-12-31" hidden disabled required>
+      </fieldset>
+    </form>
+
+    <div id="lists" tabindex="-1"></div>
+
+    <details id="done" hidden>
+      <summary>完了 <span class="count"></span></summary>
+      <ul></ul>
+      <button type="button" id="clear-done" class="quiet">完了した項目をすべて削除</button>
+    </details>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <template id="row-template">
+    <li class="row">
+      <label class="check">
+        <input type="checkbox">
+        <span class="text">
+          <span class="title"></span>
+          <span class="due"></span>
+        </span>
+      </label>
+      <button type="button" class="icon edit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>
+      </button>
+      <button type="button" class="icon delete">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      </button>
+    </li>
+  </template>
+
+  <template id="edit-template">
+    <li class="row editing">
+      <form>
+        <input type="text" class="edit-title" aria-label="やること" maxlength="200" autocomplete="off" required>
+        <input type="date" class="edit-due" aria-label="期限（空欄で期限なし）" min="2000-01-01" max="2099-12-31">
+        <button type="submit" class="primary">保存</button>
+        <button type="button" class="quiet cancel">キャンセル</button>
+      </form>
+    </li>
+  </template>
+
+  <script src="todo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
